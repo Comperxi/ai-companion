@@ -1,0 +1,43 @@
+asr:
+  port: 8101
+  engine: whisper
+  model: base
+  device: cuda
+  env:
+    ASR_COMPUTE: float16
+  devices:
+    sense:
+      engine: sense
+      model: SenseVoice-Small
+      device: cpu
+      env:
+        ASR_COMPUTE: int8
+        ASR_THREADS: 4
+    gpu:
+      device: cuda
+      env:
+        ASR_COMPUTE: float16
+    cpu:
+      device: cpu
+      env:
+        ASR_COMPUTE: int8
+        ASR_THREADS: 8
+tts:
+  port: 8102
+  ref_audio: assets/voice/voice_ref.wav
+  ref_text: assets/voice/voice_ref.txt
+  en_refs: assets/voice/en
+  ja_refs: assets/voice/ja
+  zh_refs: assets/voice/zh
+  chunk_sizes:
+  - 2
+  - 4
+  - 8
+  repeats: 1
+  variants:
+  - name: 1.7b-torch
+    model: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    backend: torch
+  - name: 0.6b-torch
+    model: Qwen/Qwen3-TTS-12Hz-0.6B-Base
+    backend: torch

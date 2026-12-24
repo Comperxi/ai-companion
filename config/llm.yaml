@@ -1,0 +1,18 @@
+active: nemotron
+back: null
+share_context_with_api: false
+max_tokens: 400
+back_port: 8081
+back_max_tokens: 1536
+llm:
+  server_exe: tools/llama.cpp/llama-server.exe
+  port: 8080
+  ctx: 4096
+  kv_cache_type: q8_0
+  candidates:
+    - name: nemotron
+      backend: local
+      ngl: 20
+      voice_ngl: 0
+      model_glob: models/llm/nemotron-e4b/*.gguf
+      sampling: {temperature: 0.8, top_p: 0.95, top_k: 64, repeat_penalty: 1.05}

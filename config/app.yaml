@@ -1,0 +1,4 @@
+character: default
+languages: [ja, en]
+music: {enabled: false}
+voice: {asr_device: sense, readings: null}

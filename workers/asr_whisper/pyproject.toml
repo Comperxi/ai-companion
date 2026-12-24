@@ -1,0 +1,19 @@
+# CPU Whisper ASR worker (faster-whisper / CTranslate2). Same HTTP API as workers/asr.
+# No torch / CUDA needed: runs on the CPU so the GPU keeps room for LLM + TTS.
+[project]
+name = "companion-asr-whisper-worker"
+version = "0.0.1"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "faster-whisper>=1.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    # CUDA 12 runtime libs for CTranslate2 when ASR_DEVICE=cuda (Windows wheels)
+    "nvidia-cublas-cu12>=12.8,<12.9.3; sys_platform == 'win32'",
+    "nvidia-cudnn-cu12>=9.5,<9.10; sys_platform == 'win32'",
+]
+
+[tool.uv]
+package = false

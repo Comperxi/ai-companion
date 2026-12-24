@@ -1,0 +1,28 @@
+# TTS worker environment (faster-qwen3-tts pulls a qwen_tts build with transformers>=5).
+# Optional GGML backend:  uv pip install "faster-qwen3-tts[ggml]"  (see docs/phase0.md)
+[project]
+name = "companion-tts-worker"
+version = "0.0.1"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "faster-qwen3-tts",
+    # transformers 5.21 made MimiModel.upsample a read-only property, which breaks
+    # qwen_tts (Qwen3TTSTokenizerV2Encoder sets self.upsample = None).
+    "transformers>=5.15.1,<5.21",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
